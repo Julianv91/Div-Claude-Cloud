@@ -201,6 +201,10 @@ veiviseren:
 | Intel 11. gen og nyere / N100 | **QSV**, kryss også av AV1. *Low-Power*-koderne: **på** for 12. gen og nyere (inkl. N100), ellers av |
 | AMD | **VAAPI** |
 
+Slå også på **Aktiver tonemapping** (HDR → SDR på grafikkbrikken) og trykk **Lagre** nederst.
+**Ikke hopp over dette** – uten maskinvare-transkoding hakker 4K/HDR, fordi prosessoren må gjøre
+alt selv.
+
 Lag gjerne egne brukere til familien under *Kontrollpanel → Brukere* – da husker Jellyfin hva
 hver enkelt har sett.
 
@@ -425,7 +429,7 @@ alt på diskene som ikke kan lastes ned igjen (bilder, dokumenter).
 | `docker: permission denied` | Logg ut og inn igjen, eller bruk `sudo` foran |
 | Disk vil ikke montere (NTFS) | `sudo ntfsfix -d /dev/sdX1`, eller kjør `chkdsk /f` på disken i Windows |
 | Biblioteket er tomt | Sjekk `findmnt /srv/media/disk1`. I Jellyfin heter stien `/media/disk1/...` |
-| Hakker under avspilling | *Kontrollpanel → Aktivitet* viser om den transkoder. Slå på maskinvare-transkoding, eller bruk en klient som spiller direkte |
+| Hakker under avspilling (særlig 4K HDR) | Se loggen: `sudo docker exec jellyfin sh -c 'l=$(ls -t /config/log/FFmpeg.Transcode* \| head -1); grep -m1 "Stream #0:0 ->" "$l"; tail -c 200 "$l"'`. Står det `libx264` og `speed=` under 1.0x, er maskinvare-transkoding **ikke slått på** – gjør innstillingene i steg 7 (inkl. *Aktiver tonemapping*). Riktig: `h264_qsv` og `speed=` over 1.0x. Enda bedre: bruk en klient som spiller direkte (Jellyfin Media Player, TV-app) |
 | Treg nedlasting til serveren | Last ned lokalt først og flytt ferdige filer til innboksen |
 | Fildeling avviser passordet | Samba har **eget** passord: `sudo smbpasswd <bruker>` |
 | Eksternt skrivebord: «feil påloggingsinfo» | Brukernavn med **små bokstaver**; sjekk tastaturoppsett. Se `sudo tail -n 20 /var/log/xrdp-sesman.log` |

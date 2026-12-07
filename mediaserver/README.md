@@ -307,5 +307,5 @@ bibliotekoppsettet. Selve filmene ligger urørt på diskene dine.
 |---|---|
 | `docker: permission denied` | Logg ut og inn igjen (du ble lagt til i docker-gruppen), eller bruk `sudo` |
 | Bibliotek er tomt | Sjekk at disken er montert: `findmnt /srv/media/disk1`. Inne i Jellyfin heter stien `/media/disk1` |
-| Hakker under avspilling | *Kontrollpanel → Aktivitet* viser om den transkoder. Slå på maskinvare-transkoding, eller bruk Jellyfin Media Player |
+| Hakker under avspilling | *Kontrollpanel → Aktivitet* viser om den transkoder. Står det `libx264` i siste `FFmpeg.Transcode`-logg (`sudo docker exec jellyfin ls -t /config/log`), er maskinvare-transkoding ikke slått på – velg QSV/VAAPI og *Aktiver tonemapping* under *Kontrollpanel → Avspilling → Transkoding*. Eller bruk Jellyfin Media Player |
 | Finner ikke serveren på TV-en | Sjekk at TV og server er på samme nett (ikke gjestenett) |
